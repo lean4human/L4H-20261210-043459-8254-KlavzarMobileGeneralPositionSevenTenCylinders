@@ -1,0 +1,122 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here $C_r$ is the cycle on $r$ vertices, $P_s$ is the path on $s$ vertices, and $\\square$ denotes the Cartesian product of graphs.",
+      "id": "cylinder-graph",
+      "lean_fragment": "abbrev KlavzarCylinderGP.cylinder (r s : ℕ) : SimpleGraph (Fin r × Fin s) :=\n  cycleGraph r □ pathGraph s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set of occupied vertices is in general position if no three distinct occupied vertices lie on a common shortest path.",
+      "id": "shortest-path",
+      "lean_fragment": "def KlavzarCylinderGP.OnGeodesic (G : SimpleGraph V) (u v w : V) : Prop :=\n  G.dist u v + G.dist v w = G.dist u w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set of occupied vertices is in general position if no three distinct occupied vertices lie on a common shortest path.",
+      "id": "general-position",
+      "lean_fragment": "def KlavzarCylinderGP.IsGeneralPosition (G : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ u ∈ S, ∀ v ∈ S, ∀ w ∈ S, u ≠ v → v ≠ w → u ≠ w →\n    ¬ KlavzarCylinderGP.OnGeodesic G u v w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A legal move takes one robot along an edge to an unoccupied vertex and preserves general position.",
+      "id": "legal-move",
+      "lean_fragment": "def KlavzarCylinderGP.LegalMove (G : SimpleGraph V) (S T : Finset V) : Prop :=\n  ∃ u ∈ S, ∃ v, v ∉ S ∧ G.Adj u v ∧ T = insert v (S.erase u) ∧\n    KlavzarCylinderGP.IsGeneralPosition G T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A general position set is mobile if some finite sequence of legal moves from that initial configuration visits every vertex at least once, counting the initially occupied vertices.",
+      "id": "mobile-coverage",
+      "lean_fragment": "def KlavzarCylinderGP.IsMobile (G : SimpleGraph V) (S : Finset V) : Prop :=\n  KlavzarCylinderGP.IsGeneralPosition G S ∧\n    ∃ (n : ℕ) (c : Fin (n + 1) → Finset V), c 0 = S ∧\n      (∀ i : Fin n, KlavzarCylinderGP.LegalMove G (c i.castSucc) (c i.succ)) ∧\n      ∀ x : V, ∃ i, x ∈ c i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The mobile general position number $\\operatorname{Mob}_{\\mathrm{gp}}(G)$ is the largest size of such a set in $G$.",
+      "id": "maximum-cardinality",
+      "lean_fragment": "noncomputable def KlavzarCylinderGP.mobGP (G : SimpleGraph V) : ℕ :=\n  sSup {k | ∃ S : Finset V, S.card = k ∧ KlavzarCylinderGP.IsMobile G S}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $s\\ge 5$, the two cylinders have mobile general position number $4$:",
+      "id": "universal-path-order",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ s : ℕ, 5 ≤ s →\n    KlavzarCylinderGP.mobGP (KlavzarCylinderGP.cylinder 7 s) = 4 ∧\n    KlavzarCylinderGP.mobGP (KlavzarCylinderGP.cylinder 10 s) = 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{Mob}_{\\mathrm{gp}}(C_7\\square P_s)=\\operatorname{Mob}_{\\mathrm{gp}}(C_{10}\\square P_s)=4.$$",
+      "id": "both-exact-values",
+      "lean_fragment": "  ∀ s : ℕ, 5 ≤ s →\n    KlavzarCylinderGP.mobGP (KlavzarCylinderGP.cylinder 7 s) = 4 ∧\n    KlavzarCylinderGP.mobGP (KlavzarCylinderGP.cylinder 10 s) = 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0b13b73bcd3f0b128d760b4d38cc9ec554d6851c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes both exact values in a single universal statement. For each path order at least five it fixes the two Cartesian cylinders, the legal single-robot moves, the covering sequence and the maximum feasible number of robots.",
+      "credit": "Sandi Klavžar, Aditi Krishnakumar, Dorota Kuziak, Ethan Shallcross, James Tuite and Ismael G. Yero stated the conjecture in arXiv:2505.00535v2, p. 15, and asked for the two values again in Section 5, p. 19. The fixed TrureTuring declaration CylinderSevenTen.result supplies a subsequent formal proof.",
+      "motivation": "Section 3 determines the mobile general position number for cylinders except for the two circumferences 7 and 10 when the path has at least five vertices. The paper bounds both remaining values between four and five.",
+      "statement": "Prove that for every integer $s\\ge 5$, the two cylinders have mobile general position number $4$:\n\n$$\\operatorname{Mob}_{\\mathrm{gp}}(C_7\\square P_s)=\\operatorname{Mob}_{\\mathrm{gp}}(C_{10}\\square P_s)=4.$$",
+      "title": "Klavžar et al.’s Conjecture on Mobile General Position in Seven- and Ten-Cycle Cylinders"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个至少为五的路径阶数同时断言两个柱图的值等于四，并用笛卡尔积邻接关系、单机器人合法移动及覆盖全图的配置序列定义所求最大基数。",
+      "credit": "Sandi Klavžar、Aditi Krishnakumar、Dorota Kuziak、Ethan Shallcross、James Tuite 和 Ismael G. Yero 在 arXiv:2505.00535v2 第 15 页提出猜想，并在第 5 节第 19 页重述两类柱图的取值问题。TrureTuring 的固定声明 CylinderSevenTen.result 给出后续形式化证明。",
+      "motivation": "论文第 3 节把路径阶数至少为五时七环柱图和十环柱图的移动一般位置数都限制在四或五。这两类柱图的精确取值补全了论文对柱图的讨论。",
+      "statement": "证明对每个整数 $s\\ge 5$，以下两个柱图的移动一般位置数都等于 $4$：\n\n$$\\operatorname{Mob}_{\\mathrm{gp}}(C_7\\square P_s)=\\operatorname{Mob}_{\\mathrm{gp}}(C_{10}\\square P_s)=4.$$",
+      "title": "Klavžar 等人关于七环、十环柱图移动一般位置数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-043459-8254-KlavzarMobileGeneralPositionSevenTenCylinders",
+  "review_scope": {
+    "boundary_cases": "The inclusive inequality covers s=5 in each family. The indexing allows visits at either endpoint of the configuration sequence. Cartesian adjacency supplies the path endpoints and the cyclic wraparound.",
+    "correspondence": {
+      "conclusion": "The frozen consequent is the conjunction of two equalities to 4, giving a fixed positive target for the value conjectured by the paper in both families.",
+      "correspondence": "Finite occupation sets model configurations, and distance additivity models shortest-path membership on the connected graphs. The sequence uses one transition per edge move and records coverage across all configuration indices.",
+      "definitions": "Sections 1.1 and 2 define cycle and path orders, Cartesian adjacency, general position, legal moves, coverage by some robot and the maximum cardinality. Each concept is represented by a corresponding frozen Lean definition.",
+      "hypotheses": "The path order varies over integers s≥5 and the two cycle orders are 7 and 10. Both cylinders are finite connected simple graphs as consequences of their construction.",
+      "reviewer": "site-review-i2AYvp4IB_I5QCsgpyQL8ycnNTCjz5o4dFbzeAgXLq0",
+      "scope": "The target is the joint cylinder conjecture from p. 15. The two values identified at p. 19 belong to its two conjuncts. The other Section 5 problems have separate graph domains or conclusions.",
+      "source_statement": "Section 3, p. 15, immediately after the proof of Proposition 3.7, conjectures four for each of C₇ □ Pₛ and C₁₀ □ Pₛ for all s≥5. Section 5, p. 19, fourth bullet, repeats the question."
+    },
+    "dependencies": "Target.lean imports Mathlib and declares all predicates used in the proposition. The subsequently cited proof uses the pinned TrureTuring theorem whose claim unfolds to these same predicates and both guarded equalities.",
+    "domains": "The paper labels a cycle by residues modulo its order and a path by 1 through s. Lean uses Fin r × Fin s, with the path labels shifted by one. The guard identifies the same admissible integer and natural path orders.",
+    "nonvacuity": "Both graphs at each admissible height are finite, connected and nonempty. A singleton robot admits a finite covering walk, and the feasible cardinalities are bounded by the number of vertices, so the natural supremum is attained.",
+    "preparer": "site-publication-0b13b73bcd3f0b128d760b4d38cc9ec554d6851c",
+    "reviewer": "site-review-i2AYvp4IB_I5QCsgpyQL8ycnNTCjz5o4dFbzeAgXLq0",
+    "source_sha256": "40948c0b2102c5afdf43aad13151baad09981c813e6cc057d2a994c485718090",
+    "target_digest": "85db771d09bb292777a4377ff66f37b0418d065d3168ff4853c42eefca07e032"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sandi Klavžar",
+      "Aditi Krishnakumar",
+      "Dorota Kuziak",
+      "Ethan Shallcross",
+      "James Tuite",
+      "Ismael G. Yero"
+    ],
+    "locator": "§3, first paragraph after the proof of Proposition 3.7, printed and PDF p. 15. The question is restated in §5, fourth bullet, p. 19.",
+    "path": "README.md",
+    "prior_credit": "Klavžar and coauthors established the bounds 4 and 5 for both exceptional families and conjectured that the lower value is attained. The linked TrureTuring declaration proves both equalities for every s ≥ 5.",
+    "revision": "0b13b73bcd3f0b128d760b4d38cc9ec554d6851c",
+    "sha256": "40948c0b2102c5afdf43aad13151baad09981c813e6cc057d2a994c485718090"
+  },
+  "source_digest": "40948c0b2102c5afdf43aad13151baad09981c813e6cc057d2a994c485718090",
+  "sources": {
+    "README.md": {
+      "sha256": "40948c0b2102c5afdf43aad13151baad09981c813e6cc057d2a994c485718090"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\n\nvariable {V : Type*} [DecidableEq V]\n\n/-- On a connected graph, v belongs to a shortest path from u to w. -/\ndef KlavzarCylinderGP.OnGeodesic (G : SimpleGraph V) (u v w : V) : Prop :=\n  G.dist u v + G.dist v w = G.dist u w\n\n/-- No three distinct vertices of S lie on one shortest path. -/\ndef KlavzarCylinderGP.IsGeneralPosition (G : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ u ∈ S, ∀ v ∈ S, ∀ w ∈ S, u ≠ v → v ≠ w → u ≠ w →\n    ¬ KlavzarCylinderGP.OnGeodesic G u v w\n\n/-- Move one robot across an edge to an empty vertex and retain general position. -/\ndef KlavzarCylinderGP.LegalMove (G : SimpleGraph V) (S T : Finset V) : Prop :=\n  ∃ u ∈ S, ∃ v, v ∉ S ∧ G.Adj u v ∧ T = insert v (S.erase u) ∧\n    KlavzarCylinderGP.IsGeneralPosition G T\n\n/-- Starting from S, a finite sequence of legal moves visits every vertex. -/\ndef KlavzarCylinderGP.IsMobile (G : SimpleGraph V) (S : Finset V) : Prop :=\n  KlavzarCylinderGP.IsGeneralPosition G S ∧\n    ∃ (n : ℕ) (c : Fin (n + 1) → Finset V), c 0 = S ∧\n      (∀ i : Fin n, KlavzarCylinderGP.LegalMove G (c i.castSucc) (c i.succ)) ∧\n      ∀ x : V, ∃ i, x ∈ c i\n\n/-- The maximum possible number of robots in a mobile general position set on a cylinder. -/\nnoncomputable def KlavzarCylinderGP.mobGP (G : SimpleGraph V) : ℕ :=\n  sSup {k | ∃ S : Finset V, S.card = k ∧ KlavzarCylinderGP.IsMobile G S}\n\n/-- The Cartesian product of an r-vertex cycle and an s-vertex path. -/\nabbrev KlavzarCylinderGP.cylinder (r s : ℕ) : SimpleGraph (Fin r × Fin s) :=\n  cycleGraph r □ pathGraph s\n\ndef wishpool_target_prop : Prop :=\n  ∀ s : ℕ, 5 ≤ s →\n    KlavzarCylinderGP.mobGP (KlavzarCylinderGP.cylinder 7 s) = 4 ∧\n    KlavzarCylinderGP.mobGP (KlavzarCylinderGP.cylinder 10 s) = 4\n",
+    "state": "preparing",
+    "target_digest": "85db771d09bb292777a4377ff66f37b0418d065d3168ff4853c42eefca07e032"
+  },
+  "target_id": "proposition"
+}

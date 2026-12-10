@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper’s path Pₛ has s vertices and s−1 edges. Sending i in Fin s to i+1 identifies the first and last vertices with 1 and s in the paper.",
+      "clause": "cylinder-graph",
+      "conclusion": "The two Lean graph expressions are exactly the paper’s C₇ □ Pₛ and C₁₀ □ Pₛ, up to relabelling of their vertices.",
+      "definitions": "SimpleGraph.cycleGraph uses cyclic adjacency and SimpleGraph.pathGraph uses successive vertices. The Cartesian product changes one coordinate along an edge while fixing the other.",
+      "dependencies": "The graph construction uses Mathlib SimpleGraph cycleGraph, pathGraph and Cartesian product. Section 2, p. 4 gives exactly the corresponding product adjacency.",
+      "hypotheses": "At each admitted s the factors are finite, simple, connected and undirected, as required by the cylinder setting of Section 3.",
+      "nonvacuity": "At the first admissible s=5 the respective vertex sets have 35 and 50 vertices. Both graphs exist at every larger order.",
+      "quantifiers": "The order parameter s is shared by both cylinders, and the two occurrences of the cycle order are fixed at 7 and 10.",
+      "scope_and_credit": "Section 1.1 supplies the cycle and path conventions. Section 2 supplies Cartesian adjacency, and Section 3 selects these particular factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The three distinctness conditions in IsGeneralPosition restrict use of this predicate to distinct vertices. Multiple shortest paths are allowed.",
+      "clause": "shortest-path",
+      "conclusion": "The equality in OnGeodesic captures membership of the designated middle vertex on some shortest path between the designated endpoints.",
+      "definitions": "On a connected graph, adding the two shortest distances through v gives the endpoint distance precisely when a shortest u–w path can pass through v.",
+      "dependencies": "The fragment uses the Mathlib graph distance on the full Cartesian graph. Geodesics are measured in that graph including its unoccupied vertices.",
+      "hypotheses": "Both factors of each cylinder are connected, so every pair has a shortest path of finite length and the natural-valued graph distances have their geometric interpretation.",
+      "nonvacuity": "Every admitted cylinder includes three consecutive vertices in a fixed path layer, giving a concrete instance of distance additivity.",
+      "quantifiers": "The distance test applies to each ordered triple of occupied vertices, with v in the middle role and u and w as endpoints.",
+      "scope_and_credit": "The paper’s Section 1.1 defines distance and describes shortest-path betweenness. The distance equality is its formal encoding on the connected cylinders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A shortest path can contain an occupied triple in either orientation. The ordered quantifiers cover both orientations, and sets of size at most two satisfy the condition.",
+      "clause": "general-position",
+      "conclusion": "IsGeneralPosition expresses the exact source prohibition on three occupied vertices sharing a shortest path.",
+      "definitions": "General position means that the distance-additivity predicate is false for every such ordering. Every possible choice of a middle occupied vertex is checked.",
+      "dependencies": "The check applies OnGeodesic to the same G used by the movement and mobility definitions. Connectedness follows from the chosen factors.",
+      "hypotheses": "S is the set of occupied vertices of the entire graph. Finset membership encodes the one-robot-per-vertex convention used in the source.",
+      "nonvacuity": "Singleton configurations satisfy the general-position condition in every admitted graph, and triples of consecutive vertices on a path layer fail it.",
+      "quantifiers": "The three membership binders range over all ordered triples from the occupied set S, and the three inequality hypotheses enforce pairwise distinctness.",
+      "scope_and_credit": "The condition comes from Section 1.1, p. 3. The formal target checks the usual general-position condition for the mobile variant in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A cycle can wrap around through its cyclic adjacency. A path can move only along its edges, including at its two endpoints.",
+      "clause": "legal-move",
+      "conclusion": "Each transition lands at T = insert v (S.erase u), so the other robots stay in place and the number of robots is preserved.",
+      "definitions": "Adj requires a graph edge. Erasing u and inserting v gives exactly the replacement configuration stated in the paper.",
+      "dependencies": "This clause directly uses the same IsGeneralPosition predicate and Mathlib adjacency on the cylinder. Source definitions span pp. 3–4.",
+      "hypotheses": "The destination must be unoccupied. The mobility predicate checks general position initially, and each LegalMove checks general position of the new configuration.",
+      "nonvacuity": "A singleton robot can make any adjacent move in these cylinders, since vacating the old vertex and occupying the new one preserves general position.",
+      "quantifiers": "A legal transition has a witness u in the occupied set S and a witness v outside S. The witnesses describe the move of a single robot.",
+      "scope_and_credit": "The move is the authors’ single-robot move to an unoccupied adjacent vertex on pp. 3–4. The occupation set records the full configuration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial configuration and the final configuration can both witness coverage. A sequence of zero moves can cover a graph already covered by its initial configuration.",
+      "clause": "mobile-coverage",
+      "conclusion": "The union of configurations along the sequence covers the graph, matching the source requirement that some robot visits every vertex at least once.",
+      "definitions": "Fin (n+1) indexes configurations from the initial set through the terminal set. Fin n indexes their n adjacent transitions, and membership expresses a visit.",
+      "dependencies": "This clause depends on the general-position and legal-move definitions. Finiteness of the cylinders lets coverage be witnessed in a finite prefix once all vertices have been visited.",
+      "hypotheses": "The sequence begins at the prescribed S and S is in general position. Subsequent configurations inherit general position from their incoming legal moves.",
+      "nonvacuity": "A single robot can cover each finite connected cylinder by a finite edge walk, with every singleton configuration in general position.",
+      "quantifiers": "There exists one natural length n and one configuration sequence c. Every consecutive move in that sequence is legal, and each graph vertex occurs at some index in that same sequence.",
+      "scope_and_credit": "Section 1.1, pp. 3–4 states coverage by some robot. The Lean configurations encode that collective condition by recording which vertices are occupied at each step.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s=5 the same bound by the product order applies. A singleton covering walk ensures the supremum uses a nonempty feasible set at every admitted s.",
+      "clause": "maximum-cardinality",
+      "conclusion": "The resulting value is the largest number of robots that can simultaneously start in a mobile general-position configuration.",
+      "definitions": "mobGP takes the natural-number supremum of feasible cardinalities. A nonempty bounded set of natural numbers has an attained maximum equal to that supremum.",
+      "dependencies": "The natural-number supremum is over precisely the cardinalities defined by IsMobile. Its interpretation as a maximum uses finiteness of the target graph.",
+      "hypotheses": "For both cylinder families, Fin r × Fin s is finite. Every occupied set has cardinality at most r times s, so the cardinality set is bounded.",
+      "nonvacuity": "Both factors are nonempty and connected. A single robot can start at any vertex and follow a finite covering walk on their product.",
+      "quantifiers": "A natural k enters the feasible cardinalities exactly if some initial Finset has card k and admits a coverage sequence as specified by IsMobile.",
+      "scope_and_credit": "The definition matches the maximum in Section 1.1, p. 4. The authors’ lower bound of four on p. 14 further confirms feasibility at the heights in the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality admits s=5. The path orders below five fall outside this recorded conjecture, consistently with the preceding cylinder discussion.",
+      "clause": "universal-path-order",
+      "conclusion": "For each admitted path order the consequent contains both exact cylinder values, so the universal quantifier applies equally to both families.",
+      "definitions": "The parameter is the number of path vertices. Integers at least five correspond bijectively to the naturals satisfying the same bound.",
+      "dependencies": "The restriction combines the p. 15 conjecture with the definition of Pₛ on p. 3. Both graph constructions use that same path order.",
+      "hypotheses": "The inequality 5 ≤ s is the single guard on the universal parameter. Both circumferences are fixed in the consequent.",
+      "nonvacuity": "The guard has witnesses s=5 and every successor. Each guarded value yields two connected cylinder graphs with positive finite order.",
+      "quantifiers": "The source ranges over every integer path order s with s≥5. Lean quantifies over every natural s and uses 5 ≤ s as the guard.",
+      "scope_and_credit": "The conjecture after Proposition 3.7 and its fourth-bullet restatement on p. 19 both give the lower threshold of five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conjunction includes both families at the threshold s=5. The paper’s fourth bullet asks for these values on the same range, so p. 15 supplies the candidate answer.",
+      "clause": "both-exact-values",
+      "conclusion": "The source’s claim that the answer is four in both cases is encoded positively by a conjunction of two equalities to 4. Each equality specifies an attained maximum.",
+      "definitions": "The two appearances of mobGP evaluate the mobile general-position number for the same path order paired with cycles of orders 7 and 10 respectively.",
+      "dependencies": "The clause uses only the frozen cylinder and mobGP definitions. The source’s four-or-five bounds explain the setting of the exact equalities.",
+      "hypotheses": "The sole varying graph parameter is s≥5. The two specified cycle orders select exactly the exceptional cases remaining after Proposition 3.7.",
+      "nonvacuity": "The paper supplies the lower bound four for both families. Setting each maximum equal to four is a substantive upper-bound and attainability assertion.",
+      "quantifiers": "Both equations follow for each s satisfying the universal guard. Each of the two separate values is asserted to equal four.",
+      "scope_and_credit": "Klavžar, Krishnakumar, Kuziak, Shallcross, Tuite and Yero propose the value four. The fixed TrureTuring result supplies both positive equalities as a later formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "804c4d90320df5bad6aca83cd1b618a977445a5a9845996eb9217db9d0b5ddd2",
+  "repository": "lean4human/L4H-20261210-043459-8254-KlavzarMobileGeneralPositionSevenTenCylinders",
+  "reviewer_operation": "site-review-i2AYvp4IB_I5QCsgpyQL8ycnNTCjz5o4dFbzeAgXLq0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The conjecture immediately after the proof of Proposition 3.7 and the fourth bullet of Section 5 identify two cycle orders with a single shared range of path orders. The frozen target keeps that full range and both equalities to four. The preceding pp. 3–4 give every definition needed to interpret the claim on these finite connected cylinders. The audit checks the factors and their adjacency, shortest-path betweenness, general position, each legal transition, coverage by one sequence, the attained maximum, the guard and both final equalities. The p. 14 bounds and the separate Section 5 questions serve as context.",
+  "source_digest": "40948c0b2102c5afdf43aad13151baad09981c813e6cc057d2a994c485718090",
+  "target_id": "proposition"
+}
