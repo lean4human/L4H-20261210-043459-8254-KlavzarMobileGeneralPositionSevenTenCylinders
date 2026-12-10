@@ -24,6 +24,30 @@
           "value": "这两类柱图是原论文留下的最后两类未知情形。两式给出其确切数值，补全论文对柱图移动一般位置数的分类。"
         }
       },
+      "review": {
+        "boundary_cases": "The inclusive inequality covers s=5 in each family. The indexing allows visits at either endpoint of the configuration sequence. Cartesian adjacency supplies the path endpoints and the cyclic wraparound.",
+        "correspondence": {
+          "conclusion": "The frozen consequent is the conjunction of two equalities to 4, giving a fixed positive target for the value conjectured by the paper in both families.",
+          "correspondence": "Finite occupation sets model configurations, and distance additivity models shortest-path membership on the connected graphs. The sequence uses one transition per edge move and records coverage across all configuration indices.",
+          "definitions": "Sections 1.1 and 2 define cycle and path orders, Cartesian adjacency, general position, legal moves, coverage by some robot and the maximum cardinality. Each concept is represented by a corresponding frozen Lean definition.",
+          "hypotheses": "The path order varies over integers s≥5 and the two cycle orders are 7 and 10. Both cylinders are finite connected simple graphs as consequences of their construction.",
+          "reviewer": "site-review-i2AYvp4IB_I5QCsgpyQL8ycnNTCjz5o4dFbzeAgXLq0",
+          "scope": "The target is the joint cylinder conjecture from p. 15. The two values identified at p. 19 belong to its two conjuncts. The other Section 5 problems have separate graph domains or conclusions.",
+          "source_statement": "Section 3, p. 15, immediately after the proof of Proposition 3.7, conjectures four for each of C₇ □ Pₛ and C₁₀ □ Pₛ for all s≥5. Section 5, p. 19, fourth bullet, repeats the question."
+        },
+        "dependencies": "Target.lean imports Mathlib and declares all predicates used in the proposition. The subsequently cited proof uses the pinned TrureTuring theorem whose claim unfolds to these same predicates and both guarded equalities.",
+        "domains": "The paper labels a cycle by residues modulo its order and a path by 1 through s. Lean uses Fin r × Fin s, with the path labels shifted by one. The guard identifies the same admissible integer and natural path orders.",
+        "evidence": {
+          "audit_sha256": "18326e45b740b241c466ce059ec8ee50486ecf28149dd0d4950a3e58f32f9e14",
+          "owner_pull_request": 1,
+          "proposal_sha256": "804c4d90320df5bad6aca83cd1b618a977445a5a9845996eb9217db9d0b5ddd2"
+        },
+        "nonvacuity": "Both graphs at each admissible height are finite, connected and nonempty. A singleton robot admits a finite covering walk, and the feasible cardinalities are bounded by the number of vertices, so the natural supremum is attained.",
+        "preparer": "site-publication-0b13b73bcd3f0b128d760b4d38cc9ec554d6851c",
+        "reviewer": "site-review-i2AYvp4IB_I5QCsgpyQL8ycnNTCjz5o4dFbzeAgXLq0",
+        "source_sha256": "40948c0b2102c5afdf43aad13151baad09981c813e6cc057d2a994c485718090",
+        "target_digest": "85db771d09bb292777a4377ff66f37b0418d065d3168ff4853c42eefca07e032"
+      },
       "source": {
         "authors": [
           "Sandi Klavžar",
@@ -39,7 +63,7 @@
         "revision": "0b13b73bcd3f0b128d760b4d38cc9ec554d6851c",
         "sha256": "40948c0b2102c5afdf43aad13151baad09981c813e6cc057d2a994c485718090"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "85db771d09bb292777a4377ff66f37b0418d065d3168ff4853c42eefca07e032"
     }
   }
