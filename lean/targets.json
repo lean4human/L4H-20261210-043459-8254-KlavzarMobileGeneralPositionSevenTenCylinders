@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-043459-8254-KlavzarMobileGeneralPositionSevenTenCylinders",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every integer $s\\ge 5$, the two cylinders have mobile general position number $4$:\n\n$$\\operatorname{Mob}_{\\mathrm{gp}}(C_7\\square P_s)=\\operatorname{Mob}_{\\mathrm{gp}}(C_{10}\\square P_s)=4.$$",
+          "title": "Klavžar et al.’s Conjecture on Mobile General Position in Seven- and Ten-Cycle Cylinders",
+          "value": "These are the last two undetermined families of cylinders in the paper. The two equalities complete its determination of the mobile general position number for cylinders."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $s\\ge 5$，以下两个柱图的移动一般位置数都等于 $4$：\n\n$$\\operatorname{Mob}_{\\mathrm{gp}}(C_7\\square P_s)=\\operatorname{Mob}_{\\mathrm{gp}}(C_{10}\\square P_s)=4.$$",
+          "title": "Klavžar 等人关于七环、十环柱图移动一般位置数的猜想",
+          "value": "这两类柱图是原论文留下的最后两类未知情形。两式给出其确切数值，补全论文对柱图移动一般位置数的分类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sandi Klavžar",
+          "Aditi Krishnakumar",
+          "Dorota Kuziak",
+          "Ethan Shallcross",
+          "James Tuite",
+          "Ismael G. Yero"
+        ],
+        "locator": "§3, first paragraph after the proof of Proposition 3.7, printed and PDF p. 15. The question is restated in §5, fourth bullet, p. 19.",
+        "path": "README.md",
+        "prior_credit": "Klavžar and coauthors established the bounds 4 and 5 for both exceptional families and conjectured that the lower value is attained. The linked TrureTuring declaration proves both equalities for every s ≥ 5.",
+        "revision": "0b13b73bcd3f0b128d760b4d38cc9ec554d6851c",
+        "sha256": "40948c0b2102c5afdf43aad13151baad09981c813e6cc057d2a994c485718090"
+      },
+      "state": "preparing",
+      "target_digest": "85db771d09bb292777a4377ff66f37b0418d065d3168ff4853c42eefca07e032"
+    }
+  }
 }
